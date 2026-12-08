@@ -40,7 +40,9 @@
       statusStale: "Mise à jour momentanément indisponible. Envoyez-nous vos dates pour confirmation.",
       statusSyncing: "Calendrier en cours de synchronisation. Envoyez-nous vos dates pour confirmation.",
       statusUnavailable: "Calendrier indisponible pour le moment. Envoyez-nous vos dates pour confirmation.",
+      statusComingSoon: "Les disponibilités seront bientôt en ligne. Envoyez-nous dès maintenant vos dates souhaitées, nous vous répondrons personnellement.",
       availUnknown: "Disponibilité à confirmer : le calendrier n'est pas encore synchronisé.",
+      availPending: "Disponibilité à confirmer : le calendrier n'est pas encore publié.",
       availBusy: "Déjà réservé pour au moins une nuit sélectionnée. Vous pouvez tout de même envoyer la demande, nous regarderons les alternatives possibles.",
       availFree: "Disponible selon notre calendrier.",
       weekendPackage: function (price) { return "Forfait week-end " + price; },
@@ -86,7 +88,9 @@
       statusStale: "Update temporarily unavailable. Send us your dates and we will confirm.",
       statusSyncing: "Calendar syncing. Send us your dates and we will confirm.",
       statusUnavailable: "Calendar unavailable right now. Send us your dates and we will confirm.",
+      statusComingSoon: "Availability will be online soon. Send us your preferred dates now and we will get back to you personally.",
       availUnknown: "Availability to be confirmed: the calendar is not synced yet.",
+      availPending: "Availability to be confirmed: the calendar is not published yet.",
       availBusy: "At least one of the selected nights is already booked. You can still send the request and we will look at the alternatives.",
       availFree: "Available according to our calendar.",
       weekendPackage: function (price) { return "Weekend package " + price; },
@@ -132,7 +136,9 @@
       statusStale: "Aktualisierung momentan nicht möglich. Senden Sie uns Ihre Daten, wir bestätigen sie.",
       statusSyncing: "Kalender wird synchronisiert. Senden Sie uns Ihre Daten, wir bestätigen sie.",
       statusUnavailable: "Kalender momentan nicht verfügbar. Senden Sie uns Ihre Daten, wir bestätigen sie.",
+      statusComingSoon: "Die Verfügbarkeiten werden in Kürze veröffentlicht. Senden Sie uns schon jetzt Ihre Wunschdaten, wir antworten Ihnen persönlich.",
       availUnknown: "Verfügbarkeit noch zu bestätigen: der Kalender ist noch nicht synchronisiert.",
+      availPending: "Verfügbarkeit noch zu bestätigen: der Kalender ist noch nicht veröffentlicht.",
       availBusy: "Mindestens eine der gewählten Nächte ist bereits belegt. Sie können die Anfrage trotzdem senden, wir prüfen die Alternativen.",
       availFree: "Laut unserem Kalender verfügbar.",
       weekendPackage: function (price) { return "Wochenendpauschale " + price; },
@@ -178,7 +184,9 @@
       statusStale: "Bijwerken tijdelijk niet mogelijk. Stuur ons uw data, wij bevestigen.",
       statusSyncing: "Kalender wordt gesynchroniseerd. Stuur ons uw data, wij bevestigen.",
       statusUnavailable: "Kalender momenteel niet beschikbaar. Stuur ons uw data, wij bevestigen.",
+      statusComingSoon: "De beschikbaarheid staat binnenkort online. Stuur ons nu al uw gewenste data, wij antwoorden u persoonlijk.",
       availUnknown: "Beschikbaarheid nog te bevestigen: de kalender is nog niet gesynchroniseerd.",
+      availPending: "Beschikbaarheid nog te bevestigen: de kalender is nog niet gepubliceerd.",
       availBusy: "Minstens één van de gekozen nachten is al geboekt. U kunt de aanvraag toch versturen, wij bekijken de alternatieven.",
       availFree: "Beschikbaar volgens onze kalender.",
       weekendPackage: function (price) { return "Weekendpakket " + price; },
@@ -224,7 +232,9 @@
       statusStale: "Aggiornamento momentaneamente non disponibile. Inviaci le tue date, le confermeremo.",
       statusSyncing: "Calendario in sincronizzazione. Inviaci le tue date, le confermeremo.",
       statusUnavailable: "Calendario non disponibile in questo momento. Inviaci le tue date, le confermeremo.",
+      statusComingSoon: "Le disponibilità saranno presto online. Inviaci fin d'ora le date desiderate, ti risponderemo personalmente.",
       availUnknown: "Disponibilità da confermare: il calendario non è ancora sincronizzato.",
+      availPending: "Disponibilità da confermare: il calendario non è ancora pubblicato.",
       availBusy: "Almeno una delle notti selezionate è già prenotata. Puoi comunque inviare la richiesta, cercheremo un'alternativa.",
       availFree: "Disponibile secondo il nostro calendario.",
       weekendPackage: function (price) { return "Pacchetto weekend " + price; },
@@ -270,7 +280,9 @@
       statusStale: "Actualización momentáneamente no disponible. Envíanos tus fechas y las confirmamos.",
       statusSyncing: "Calendario sincronizándose. Envíanos tus fechas y las confirmamos.",
       statusUnavailable: "Calendario no disponible por ahora. Envíanos tus fechas y las confirmamos.",
+      statusComingSoon: "La disponibilidad estará en línea muy pronto. Envíanos ya tus fechas deseadas y te responderemos personalmente.",
       availUnknown: "Disponibilidad por confirmar: el calendario aún no está sincronizado.",
+      availPending: "Disponibilidad por confirmar: el calendario aún no está publicado.",
       availBusy: "Al menos una de las noches seleccionadas ya está reservada. Puedes enviar la solicitud igualmente y buscaremos alternativas.",
       availFree: "Disponible según nuestro calendario.",
       weekendPackage: function (price) { return "Paquete de fin de semana " + price; },
@@ -838,6 +850,13 @@
     return state.rates && state.rates.accommodations && state.rates.accommodations[key];
   }
 
+  // "showCalendar": false in reservation-rates.json hides a unit's calendar
+  // (e.g. before the season's dates are known); the request form stays.
+  function isCalendarHidden(key) {
+    var rate = getRate(key);
+    return !!rate && rate.showCalendar === false;
+  }
+
   function getAvailabilityItem(key) {
     return state.availability && state.availability.accommodations && state.availability.accommodations[key];
   }
@@ -894,6 +913,13 @@
     var item = getAvailabilityItem(key);
     var startDay = dateOnlyToDay(start);
     var endDay = dateOnlyToDay(end);
+
+    if (isCalendarHidden(key)) {
+      return {
+        status: "pending",
+        message: T.availPending
+      };
+    }
 
     if (!item || state.availabilityError || item.error || !item.sourceConfigured) {
       return {
@@ -1028,7 +1054,7 @@
 
     target.className = "reservation-result " + (
       result.availability.status === "busy" ? "is-busy" :
-        result.availability.status === "unknown" ? "is-warning" : "is-ready"
+        result.availability.status === "free" ? "is-ready" : "is-warning"
     );
     target.innerHTML = [
       // Only warnings are worth a heading; "available" is already implied.
@@ -1230,7 +1256,26 @@
   }
 
   function renderAvailabilityWidgets() {
-    var widgets = Array.prototype.slice.call(document.querySelectorAll("[data-availability-widget]"));
+    var widgets = Array.prototype.slice.call(document.querySelectorAll("[data-availability-widget]"))
+      .filter(function (widget) {
+        if (!isCalendarHidden(widget.getAttribute("data-availability-widget"))) {
+          return true;
+        }
+        var status = widget.querySelector("[data-availability-status]");
+        if (status) {
+          status.innerHTML = escapeHtml(T.statusComingSoon);
+          status.className = "availability-status is-ready";
+        }
+        return false;
+      });
+
+    if (!widgets.length) {
+      // No calendar left on the page: "click your arrival date..." is moot.
+      Array.prototype.forEach.call(document.querySelectorAll("[data-calendar-hint]"), function (hint) {
+        hint.hidden = true;
+      });
+      return;
+    }
 
     if (!state.availability) {
       widgets.forEach(function (widget) {

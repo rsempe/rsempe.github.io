@@ -5,6 +5,7 @@
   "accommodations": {
     "villa": {
       "label": "Villa Les Célestins",
+      "showCalendar": false,
       "maxGuests": 6,
       "minNights": 2,
       "pricing": {
@@ -55,6 +56,7 @@
     },
     "cabanon": {
       "label": "Studio Le Cabanon",
+      "showCalendar": false,
       "maxGuests": 2,
       "minNights": 2,
       "pricing": {
@@ -108,6 +110,7 @@
     },
     "roseraie": {
       "label": "Studio La Roseraie",
+      "showCalendar": false,
       "maxGuests": 2,
       "minNights": 2,
       "pricing": {

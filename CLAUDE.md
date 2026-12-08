@@ -41,6 +41,9 @@ See `docs/availability/README.md` for the full pipeline.
 - Studios: 2 nights min, **4 nights min in July and August**; seasons 2026 → 18 October,
   2027 = 30 April → 3 October.
 - A season's `end` is the **last departure**: a night is open when `start <= night < end`.
+- `"showCalendar": false` on a unit hides its calendar (status line "availability coming soon",
+  request form still shown, estimate tagged "to be confirmed"). Set on all three units in
+  December 2026 while the 2027 dates are not known yet — delete the line to show it again.
 
 ## Booking gotchas (learned the hard way)
 
