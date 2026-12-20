@@ -38,8 +38,10 @@ See `docs/availability/README.md` for the full pipeline.
 
 - Villa: 2 nights min; **26 June → 29 August 2027 = full weeks only, arrival Saturday or Sunday**;
   season 2026 ends 30 August (Booking closes it then), season 2027 = 30 April → 17 October.
+  Exception: arrival Monday 9 August 2027 for 5 nights (fills the gap after a Monday departure;
+  Booking: arrival open + 5-night minimum on 9-13 Aug; Airbnb: 5-night minimum on 9 Aug).
 - Studios: 2 nights min, **4 nights min in July and August, 7 nights 24 July → 14 August 2027**;
-  seasons 2026 → 18 October, 2027 = 9 April → 18 October.
+  seasons 2026 → 18 October, 2027 = 23 April → 18 October.
 - **2027 peak = 24 July → 14 August** (huge demand). Site prices: villa 1 930 €/week, 2 050 € in
   July-August, 2 400 € in the peak; studios 145 / 130 €, 165 / 150 € in the peak. `pricing.periods`
   overrides prices by date (end exclusive, last match wins; villa weeks priced by their first night).
