@@ -1,8 +1,8 @@
 # Gîtes Les Célestins — working notes
 
 Static site for giteslescelestins.com (Carpentras, Provence): one villa for 6, two studios
-run as chambres d'hôtes (**Le Cabanon**, pool view, 130 €/night; **La Roseraie**, garden view,
-120 €/night). GitHub Pages, no build step, no framework. Push to `main` deploys.
+run as chambres d'hôtes (**Le Cabanon**, pool view, 145 €/night; **La Roseraie**, garden view,
+130 €/night; site prices 2027). GitHub Pages, no build step, no framework. Push to `main` deploys.
 
 ## Golden rules
 
@@ -38,8 +38,14 @@ See `docs/availability/README.md` for the full pipeline.
 
 - Villa: 2 nights min; **26 June → 29 August 2027 = full weeks only, arrival Saturday or Sunday**;
   season 2026 ends 30 August (Booking closes it then), season 2027 = 30 April → 17 October.
-- Studios: 2 nights min, **4 nights min in July and August**; seasons 2026 → 18 October,
-  2027 = 9 April → 18 October.
+- Studios: 2 nights min, **4 nights min in July and August, 7 nights 24 July → 14 August 2027**;
+  seasons 2026 → 18 October, 2027 = 9 April → 18 October.
+- **2027 peak = 24 July → 14 August** (huge demand). Site prices: villa 1 930 €/week, 2 050 € in
+  July-August, 2 400 € in the peak; studios 145 / 130 €, 165 / 150 € in the peak. `pricing.periods`
+  overrides prices by date (end exclusive, last match wins; villa weeks priced by their first night).
+- Platform prices 2027 (not in the repo): Booking villa 351 € (375 € Jul-Aug, 420 € peak), studios
+  160 / 140 € (170 / 150 Jul-Aug, 190 / 170 peak); Airbnb villa 345 € (450 € Fri-Sat off-summer,
+  370 € Jul-Aug, 415 € peak), studios 150 / 140 € (160 / 150 Jul-Aug, 180 / 170 peak).
 - A season's `end` is the **last departure**: a night is open when `start <= night < end`.
 - `"showCalendar": false` on a unit hides its calendar (status line "availability coming soon",
   request form still shown, estimate tagged "to be confirmed"). Set on all three units in

@@ -944,25 +944,85 @@
     };
   }
 
-  function computeLodging(pricing, nights) {
+  // Optional "periods" in a unit's pricing override its prices for the nights
+  // they cover (start inclusive, end exclusive, like seasons); the last match
+  // wins, so list a peak after the wider period that contains it.
+  function pricingForDay(pricing, day) {
+    var periods = Array.isArray(pricing.periods) ? pricing.periods : [];
+    var match = null;
+
+    periods.forEach(function (period) {
+      if (day >= dateOnlyToDay(period.start) && day < dateOnlyToDay(period.end)) {
+        match = period;
+      }
+    });
+
+    if (!match) {
+      return pricing;
+    }
+
+    var merged = {};
+    Object.keys(pricing).forEach(function (field) {
+      merged[field] = pricing[field];
+    });
+    Object.keys(match).forEach(function (field) {
+      if (field !== "start" && field !== "end") {
+        merged[field] = match[field];
+      }
+    });
+    return merged;
+  }
+
+  // Adds `count` units at `price` to a list of groups, merging equal prices.
+  function addPriceGroup(groups, count, price) {
+    var last = groups[groups.length - 1];
+    if (last && last.price === price) {
+      last.count += count;
+    } else {
+      groups.push({ count: count, price: price });
+    }
+  }
+
+  function describePriceGroups(groups, forms) {
+    return groups.map(function (group) {
+      return plural(group.count, forms) + " x " + formatCurrency(group.price);
+    }).join(" + ");
+  }
+
+  function computeLodging(pricing, nights, startDay) {
     var lodging = 0;
     var detail = "";
+    var groups = [];
+    var index;
 
     if (pricing.model === "nightly") {
-      lodging = nights * pricing.nightlyRate;
-      detail = plural(nights, T.nights) + " x " + formatCurrency(pricing.nightlyRate);
+      // Each night is priced by the period it falls in.
+      for (index = 0; index < nights; index += 1) {
+        var nightly = pricingForDay(pricing, startDay + index).nightlyRate;
+        lodging += nightly;
+        addPriceGroup(groups, 1, nightly);
+      }
+      detail = describePriceGroups(groups, T.nights);
     } else if (pricing.model === "villa_bundle") {
-      if (nights < pricing.weekNights) {
-        lodging = pricing.weekendPrice + Math.max(0, nights - pricing.weekendNights) * pricing.extraNightPrice;
-        detail = T.weekendPackage(formatCurrency(pricing.weekendPrice));
-        if (nights > pricing.weekendNights) {
-          detail += " + " + plural(nights - pricing.weekendNights, T.extraNights);
+      var first = pricingForDay(pricing, startDay);
+      if (nights < first.weekNights) {
+        lodging = first.weekendPrice + Math.max(0, nights - first.weekendNights) * first.extraNightPrice;
+        detail = T.weekendPackage(formatCurrency(first.weekendPrice));
+        if (nights > first.weekendNights) {
+          detail += " + " + plural(nights - first.weekendNights, T.extraNights);
         }
       } else {
-        var weeks = Math.floor(nights / pricing.weekNights);
-        var extraNights = nights % pricing.weekNights;
-        lodging = weeks * pricing.weekPrice + extraNights * pricing.extraNightPrice;
-        detail = plural(weeks, T.weeks) + " x " + formatCurrency(pricing.weekPrice);
+        // Each week is priced by the period of its first night.
+        var weeks = Math.floor(nights / first.weekNights);
+        var extraNights = nights % first.weekNights;
+        for (index = 0; index < weeks; index += 1) {
+          var weekPrice = pricingForDay(pricing, startDay + index * first.weekNights).weekPrice;
+          lodging += weekPrice;
+          addPriceGroup(groups, 1, weekPrice);
+        }
+        var tail = pricingForDay(pricing, startDay + weeks * first.weekNights);
+        lodging += extraNights * tail.extraNightPrice;
+        detail = describePriceGroups(groups, T.weeks);
         if (extraNights) {
           detail += " + " + plural(extraNights, T.extraNights);
         }
@@ -1102,7 +1162,7 @@
       };
     }
 
-    lodging = computeLodging(rate.pricing, nights);
+    lodging = computeLodging(rate.pricing, nights, dateOnlyToDay(values.start));
     touristTax = computeTouristTax(rate, lodging.amount, nights, values.adults, values.guests);
     availability = getAvailabilityStatus(values.accommodationKey, values.start, values.end);
 
@@ -1146,7 +1206,7 @@
 
   function frenchReservationMessage(result) {
     var values = result.values;
-    var lodging = computeLodging(result.rate.pricing, result.nights);
+    var lodging = computeLodging(result.rate.pricing, result.nights, dateOnlyToDay(values.start));
     var touristTax = computeTouristTax(result.rate, lodging.amount, result.nights, values.adults, values.guests);
     var lines = [
       "Demande de réservation depuis le site Les Célestins",

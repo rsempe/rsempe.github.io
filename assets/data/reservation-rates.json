@@ -15,7 +15,19 @@
         "weekNights": 7,
         "weekPrice": 1930,
         "extraNightPrice": 290,
-        "cleaningFee": 80
+        "cleaningFee": 80,
+        "periods": [
+          {
+            "start": "2027-07-01",
+            "end": "2027-09-01",
+            "weekPrice": 2050
+          },
+          {
+            "start": "2027-07-24",
+            "end": "2027-08-14",
+            "weekPrice": 2400
+          }
+        ]
       },
       "touristTax": {
         "model": "proportional",
@@ -61,8 +73,15 @@
       "minNights": 2,
       "pricing": {
         "model": "nightly",
-        "nightlyRate": 130,
-        "cleaningFee": 0
+        "nightlyRate": 145,
+        "cleaningFee": 0,
+        "periods": [
+          {
+            "start": "2027-07-24",
+            "end": "2027-08-14",
+            "nightlyRate": 165
+          }
+        ]
       },
       "touristTax": {
         "model": "fixed",
@@ -105,6 +124,19 @@
           "start": "2027-07-01",
           "end": "2027-09-01",
           "minNights": 4
+        },
+        {
+          "labels": {
+            "fr": "du 24 juillet au 14 août 2027",
+            "en": "24 July – 14 August 2027",
+            "de": "24. Juli – 14. August 2027",
+            "nl": "24 juli – 14 augustus 2027",
+            "it": "24 luglio – 14 agosto 2027",
+            "es": "24 de julio – 14 de agosto de 2027"
+          },
+          "start": "2027-07-24",
+          "end": "2027-08-14",
+          "minNights": 7
         }
       ]
     },
@@ -115,8 +147,15 @@
       "minNights": 2,
       "pricing": {
         "model": "nightly",
-        "nightlyRate": 120,
-        "cleaningFee": 0
+        "nightlyRate": 130,
+        "cleaningFee": 0,
+        "periods": [
+          {
+            "start": "2027-07-24",
+            "end": "2027-08-14",
+            "nightlyRate": 150
+          }
+        ]
       },
       "touristTax": {
         "model": "fixed",
@@ -159,6 +198,19 @@
           "start": "2027-07-01",
           "end": "2027-09-01",
           "minNights": 4
+        },
+        {
+          "labels": {
+            "fr": "du 24 juillet au 14 août 2027",
+            "en": "24 July – 14 August 2027",
+            "de": "24. Juli – 14. August 2027",
+            "nl": "24 juli – 14 augustus 2027",
+            "it": "24 luglio – 14 agosto 2027",
+            "es": "24 de julio – 14 de agosto de 2027"
+          },
+          "start": "2027-07-24",
+          "end": "2027-08-14",
+          "minNights": 7
         }
       ]
     }
