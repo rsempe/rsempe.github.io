@@ -10,22 +10,23 @@
       "pricing": {
         "model": "villa_bundle",
         "weekendNights": 2,
-        "weekendPrice": 750,
+        "weekendPrice": 540,
         "weekNights": 7,
         "weekPrice": 2100,
-        "extraNightPrice": 290,
+        "extraNightPrice": 310,
         "cleaningFee": 80,
         "periods": [
           {
             "start": "2027-07-01",
-            "end": "2027-09-01",
+            "end": "2027-08-28",
             "weekPrice": 2250
           },
           {
             "start": "2027-07-24",
             "end": "2027-08-14",
             "weekPrice": 2400,
-            "extraNightPrice": 345
+            "extraNightPrice": 340,
+            "weekendPrice": 730
           }
         ]
       },
@@ -105,9 +106,14 @@
       "minNights": 2,
       "pricing": {
         "model": "nightly",
-        "nightlyRate": 145,
+        "nightlyRate": 140,
         "cleaningFee": 0,
         "periods": [
+          {
+            "start": "2027-07-01",
+            "end": "2027-09-01",
+            "nightlyRate": 145
+          },
           {
             "start": "2027-07-24",
             "end": "2027-08-14",
@@ -178,9 +184,14 @@
       "minNights": 2,
       "pricing": {
         "model": "nightly",
-        "nightlyRate": 130,
+        "nightlyRate": 120,
         "cleaningFee": 0,
         "periods": [
+          {
+            "start": "2027-07-01",
+            "end": "2027-09-01",
+            "nightlyRate": 130
+          },
           {
             "start": "2027-07-24",
             "end": "2027-08-14",

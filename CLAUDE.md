@@ -1,8 +1,8 @@
 # Gîtes Les Célestins — working notes
 
 Static site for giteslescelestins.com (Carpentras, Provence): one villa for 6, two studios
-run as chambres d'hôtes (**Le Cabanon**, pool view, 145 €/night; **La Roseraie**, garden view,
-130 €/night; site prices 2027). GitHub Pages, no build step, no framework. Push to `main` deploys.
+run as chambres d'hôtes (**Le Cabanon**, pool view, 140 €/night; **La Roseraie**, garden view,
+120 €/night; site prices 2027 outside July-August). GitHub Pages, no build step, no framework. Push to `main` deploys.
 
 ## Golden rules
 
@@ -49,9 +49,13 @@ See `docs/availability/README.md` for the full pipeline.
   of the 9th, 4 on 10-13) and Airbnb (minimum 5 on the 9th, 4 on the 10th).
 - Studios: 2 nights min, **4 nights min in July and August, 7 nights 24 July → 14 August 2027**;
   seasons 2026 → 18 October, 2027 = 23 April → 18 October.
-- **2027 peak = 24 July → 14 August** (huge demand). Site prices: villa 2 100 €/week, 2 250 € in
-  July-August, 2 400 € in the peak; studios 145 / 130 €, 165 / 150 € in the peak. `pricing.periods`
+- **2027 peak = 24 July → 14 August** (huge demand). Site prices: villa 2 100 €/week, 2 250 €
+  1 July → 28 August, 2 400 € in the peak; 2 nights 540 € (730 € peak), extra night 310 € (340 €
+  peak); studios 140 / 120 €, 145 / 130 € in July-August, 165 / 150 € in the peak. `pricing.periods`
   overrides prices by date (end exclusive, last match wins; villa weeks priced by their first night).
+- **Direct must always be cheaper for the guest than Booking with the Genius discount (−10 %)**, for
+  every stay length and cleaning included (villa 80 € direct, none on Booking). Recheck all lengths
+  before changing any price, on the site or on Booking; short villa stays are where it breaks.
 - Platform prices 2027 (not in the repo): Booking villa 351 € (375 € Jul-Aug, 420 € peak), studios
   160 / 140 € (170 / 150 Jul-Aug, 190 / 170 peak); Airbnb villa 345 € (450 € Fri-Sat off-summer,
   370 € Jul-Aug, 415 € peak), studios 150 / 140 € (160 / 150 Jul-Aug, 180 / 170 peak).
