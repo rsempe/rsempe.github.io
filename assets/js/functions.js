@@ -140,3 +140,47 @@ $('ul#cat_nav li a').on('click', function(){
     $(this).addClass('active');
 });
 
+
+/* ==============================================
+Conversion tracking (GA4)
+Only the channel and the unit are sent, never what the visitor typed.
+=============================================== */
+(function () {
+	'use strict';
+
+	function track(name, params) {
+		if (typeof window.gtag === 'function') {
+			window.gtag('event', name, params);
+		}
+	}
+
+	function channelOf(href) {
+		if (/^https:\/\/wa\.me\//.test(href)) { return 'whatsapp'; }
+		if (/^tel:/.test(href)) { return 'phone'; }
+		if (/^mailto:/.test(href)) { return 'email'; }
+		return null;
+	}
+
+	document.addEventListener('click', function (event) {
+		var link = event.target.closest ? event.target.closest('a[href]') : null;
+		var channel = link && channelOf(link.getAttribute('href'));
+		if (channel) {
+			track('contact_click', { method: channel });
+		}
+	});
+
+	// Bubble phase on document: a submission refused by the calendar script never gets here.
+	document.addEventListener('submit', function (event) {
+		var form = event.target;
+		var unit = form.getAttribute('data-reservation-form');
+		if (unit || form.id === 'nicetouch-form') {
+			track('request_submitted', { request_type: unit || 'contact' });
+		}
+	});
+
+	// NiceTouch e-mails the visitor a confirmation link that returns here. The gap between
+	// request_submitted and generate_lead is the requests that were never confirmed.
+	if (/[?&]sent=1(&|$)/.test(window.location.search)) {
+		track('generate_lead', {});
+	}
+}());

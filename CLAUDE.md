@@ -16,7 +16,8 @@ run as chambres d'hôtes (**Le Cabanon**, pool view, 145 €/night; **La Roserai
 
 ## Layout
 
-30 content pages: `{fr,en,de,nl,it,es}/{index,villa/,chambres-hotes/,contact/,decouvrir/}`.
+36 content pages: `{fr,en,de,nl,it,es}/{index,villa/,chambres-hotes/,contact/,decouvrir/,velo-mont-ventoux/}`.
+Calendar anchors differ: `#disponibilites-villa|studios` in French, `#availability-villa|studios` elsewhere.
 `villa/`, `chambres-hotes/`, `contacts/new/` at the root are `noindex` redirect stubs for legacy URLs.
 
 ## Booking flow
@@ -25,6 +26,11 @@ Booking iCal → GitHub Actions (`update-availability.yml`, cron `17 */6 * * *` 
 `assets/data/availability.json` → `assets/js/availability-calendar.js` renders, on all six
 languages, a season accordion (2 months per page), click-to-select dates, a live estimate
 (lodging + cleaning + tourist tax) and pre-fills the request form.
+
+NiceTouch delivers a request **only after the visitor clicks the link in its confirmation e-mail**
+(hence `.form-confirm-note` above every submit button). GA4 events, in `functions.js`:
+`request_submitted` (form sent), `generate_lead` (back on `?sent=1`, i.e. confirmed), `contact_click`
+(WhatsApp, phone, e-mail).
 
 | File | Role |
 |---|---|

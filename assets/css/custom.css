@@ -1223,3 +1223,22 @@ footer figure img { display: block; margin-left: auto; margin-right: auto; }
 		display: none;
 	}
 }
+
+/* Reminder that NiceTouch only delivers a message once its e-mail link is clicked */
+.form-confirm-note {
+	margin: 0 0 15px;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #555;
+}
+
+/* Home slider caption: long translations (German) overflowed phone screens */
+@media (max-width: 480px) {
+	#subheader_home h3.caption_header {
+		font-size: 20px;
+		line-height: 1.4;
+		max-width: 100%;
+		white-space: normal;
+		box-sizing: border-box;
+	}
+}
