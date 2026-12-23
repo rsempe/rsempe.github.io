@@ -43,7 +43,7 @@ See `docs/availability/README.md` for the full pipeline.
   of the 9th, 4 on 10-13) and Airbnb (minimum 5 on the 9th, 4 on the 10th).
 - Studios: 2 nights min, **4 nights min in July and August, 7 nights 24 July → 14 August 2027**;
   seasons 2026 → 18 October, 2027 = 23 April → 18 October.
-- **2027 peak = 24 July → 14 August** (huge demand). Site prices: villa 1 930 €/week, 2 050 € in
+- **2027 peak = 24 July → 14 August** (huge demand). Site prices: villa 2 100 €/week, 2 250 € in
   July-August, 2 400 € in the peak; studios 145 / 130 €, 165 / 150 € in the peak. `pricing.periods`
   overrides prices by date (end exclusive, last match wins; villa weeks priced by their first night).
 - Platform prices 2027 (not in the repo): Booking villa 351 € (375 € Jul-Aug, 420 € peak), studios
@@ -51,8 +51,8 @@ See `docs/availability/README.md` for the full pipeline.
   370 € Jul-Aug, 415 € peak), studios 150 / 140 € (160 / 150 Jul-Aug, 180 / 170 peak).
 - A season's `end` is the **last departure**: a night is open when `start <= night < end`.
 - `"showCalendar": false` on a unit hides its calendar (status line "availability coming soon",
-  request form still shown, estimate tagged "to be confirmed"). Set on all three units in
-  December 2026 while the 2027 dates are not known yet — delete the line to show it again.
+  request form still shown, estimate tagged "to be confirmed"). Used in December 2026 while the
+  2027 dates were unknown; shown again since 23 December 2026.
 
 ## Booking gotchas (learned the hard way)
 
@@ -61,6 +61,8 @@ See `docs/availability/README.md` for the full pipeline.
 - Booking exports the months it has not opened for sale as one huge closure (493–543 nights).
   `generate-availability.js` drops any block over 60 nights (`--max-busy-nights`) so next season
   does not black out. Dropped blocks are logged in CI.
+- GitHub disables the scheduled sync after 60 days without a commit (happened 3 December 2026, the
+  site silently went stale). Fix: `gh workflow enable update-availability.yml`, then run it.
 - The workflow fails fast if a secret is missing — an earlier run published empty calendars over
   real availability.
 

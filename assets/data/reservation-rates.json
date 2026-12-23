@@ -5,7 +5,6 @@
   "accommodations": {
     "villa": {
       "label": "Villa Les Célestins",
-      "showCalendar": false,
       "maxGuests": 6,
       "minNights": 2,
       "pricing": {
@@ -13,14 +12,14 @@
         "weekendNights": 2,
         "weekendPrice": 750,
         "weekNights": 7,
-        "weekPrice": 1930,
+        "weekPrice": 2100,
         "extraNightPrice": 290,
         "cleaningFee": 80,
         "periods": [
           {
             "start": "2027-07-01",
             "end": "2027-09-01",
-            "weekPrice": 2050
+            "weekPrice": 2250
           },
           {
             "start": "2027-07-24",
@@ -102,7 +101,6 @@
     },
     "cabanon": {
       "label": "Studio Le Cabanon",
-      "showCalendar": false,
       "maxGuests": 2,
       "minNights": 2,
       "pricing": {
@@ -176,7 +174,6 @@
     },
     "roseraie": {
       "label": "Studio La Roseraie",
-      "showCalendar": false,
       "maxGuests": 2,
       "minNights": 2,
       "pricing": {
